@@ -54,6 +54,8 @@
     if (s.idLen != null) $('set-idlen').value = s.idLen;
     if (s.base != null) $('set-base').value = String(s.base) === '1' ? '1' : '0';
     renderEditors(); rebuild();
+    // 불러온 정의는 접어 둔다 — 16줄 넘는 표가 결과를 화면 밖으로 밀어낸다. 요약 줄에 개수가 남는다.
+    $('proto-edit').open = !state.fields.length;
   }
 
   /* ---------- 해석 ---------- */
@@ -293,13 +295,13 @@
   });
   $('btn-template').addEventListener('click', function () { template(false); });
   $('btn-sample-xlsx').addEventListener('click', function () { template(true); });
-  $('add-field').addEventListener('click', function () { state.fields.push(blankRow(Proto.FIELD_HEAD)); renderEditors(); });
+  $('add-field').addEventListener('click', function () { $('proto-edit').open = true; state.fields.push(blankRow(Proto.FIELD_HEAD)); renderEditors(); });
   $('add-msg').addEventListener('click', function () { state.messages.push(blankRow(Proto.MSG_HEAD)); renderEditors(); });
   $('clear-proto').addEventListener('click', function () { if (confirm('항목 정의와 메시지 표를 모두 비울까요?')) { state.fields = []; state.messages = []; renderEditors(); changed(); } });
   $('btn-paste-table').addEventListener('click', function () {
     var rows = Proto.canonical(Proto.parseTable($('paste-table').value));
     if (!rows.length) { $('proto-status').innerHTML = '<div class="warn">표를 읽지 못했습니다 — 머리글 줄까지 함께 복사해 주세요.</div>'; return; }
-    state.fields = rows; renderEditors(); changed();
+    state.fields = rows; renderEditors(); $('proto-edit').open = true; changed();
   });
   ['set-idstart', 'set-idlen', 'set-base'].forEach(function (id) { $(id).addEventListener('change', changed); });
   $('btn-run').addEventListener('click', function () { state.sel = null; run(); });
@@ -310,7 +312,7 @@
   $('btn-ai').addEventListener('click', runAi);
   $('ai-out').addEventListener('click', function (e) {
     if (e.target.id !== 'ai-apply' || !state.aiRows) return;
-    state.fields = state.fields.concat(state.aiRows); state.aiRows = null; $('ai-out').innerHTML = '<div class="ok">덧붙였습니다. 표에서 검토해 주세요.</div>'; renderEditors(); changed();
+    state.fields = state.fields.concat(state.aiRows); state.aiRows = null; $('ai-out').innerHTML = '<div class="ok">덧붙였습니다. 표에서 검토해 주세요.</div>'; renderEditors(); $('proto-edit').open = true; changed();
   });
   renderEditors(); rebuild();
   window.__app = { state: state, template: template, exportXlsx: exportXlsx };     // 연기 테스트용

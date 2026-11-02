@@ -37,6 +37,8 @@ srv.listen(0, async function () {
     ok(await pg.$$eval('#lines tbody tr', function (t) { return t.length; }) === 1, '불합격만 보기 1줄');
     await pg.selectOption('#filter', 'all');
     // 표에서 고치면 다시 해석된다: 배터리 전압 Resolution 0.01 → 0.1
+    ok(!(await pg.$eval('#proto-edit', function (d) { return d.open; })), '불러온 정의 표는 접힌다');
+    await pg.click('#proto-edit summary');
     var cell = await pg.$('#t-field input[data-r="10"][data-k="Resolution"]');
     await cell.fill('0.1');
     await pg.waitForFunction(function () { return /범위 이탈/.test(document.querySelector('#lines').textContent) && window.__app.state.all.results[1].fields[0].value === 512; }, null, { timeout: 3000 });

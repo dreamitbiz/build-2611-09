@@ -11,6 +11,7 @@ h3 small{font-weight:400;}
 .drop.slim{padding:16px 14px; margin-top:10px;} .drop.slim b{font-size:14px;}
 textarea{width:100%; font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace; padding:10px 12px;
   border:1px solid var(--line); border-radius:9px; background:#fbfdff; resize:vertical;}
+
 details.more{margin-top:18px; border:1px solid var(--line); border-radius:10px; padding:10px 14px; background:#fbfcfd;}
 details.more summary{cursor:pointer; font-weight:650; font-size:14px;}
 details.more[open] summary{margin-bottom:8px;}
@@ -57,3 +58,4 @@ tr.ck-fail td{background:#fdeae7;}
 .ai-draft{border:2px dashed #7a5bb8; border-radius:10px; padding:12px 14px; margin-top:12px; background:#f8f5fd;}
 .ai-draft .badge{display:inline-block; background:#7a5bb8; color:#fff; font-size:12px; font-weight:700; border-radius:5px; padding:2px 8px; margin-bottom:8px;}
 .warn ul,.ok ul{margin:6px 0 0 18px;}
+details.more.edit-box{margin-top:6px;}
